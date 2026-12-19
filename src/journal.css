@@ -1,0 +1,87 @@
+/* Journal panel, Nothing-style: black, mono labels, dot glyphs, one red accent. */
+#jr{
+  --bg:#000;--tile:#0d0d0d;--tile2:#161616;--line:#232323;--ink:#f2f2f2;--dim:#8b8b8b;--faint:#2b2b2b;--red:#d71921;
+  --mono:'Space Mono',ui-monospace,SFMono-Regular,Menlo,monospace;--dot:'Doto','Space Mono',ui-monospace,monospace;
+  width:480px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-right:0;border-radius:28px 0 0 0;
+}
+#jr .jl{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+#jr .jl.red{color:var(--red)}
+#jr .num{font-family:var(--dot);font-weight:700;line-height:.9}
+#jr button{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;border:1px solid var(--line);background:var(--tile2);color:var(--ink);min-height:38px;padding:6px 14px}
+#jr button:hover{border-color:#444;background:#1d1d1d}
+#jr :focus-visible{outline:2px solid var(--red);outline-offset:2px}
+#jr a{color:var(--ink)}
+
+/* header */
+#jr .jh{padding:20px 22px 16px;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:10px;position:relative}
+#jr .jh h2{font-family:Manrope,system-ui,sans-serif;font-weight:700;font-size:24px;line-height:1.15;margin:0;padding-right:48px}
+#jr .jh .sub{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-family:var(--mono);font-size:11px;color:var(--dim);letter-spacing:.06em;text-transform:uppercase}
+#jr .jh .sub .dm{display:inline-flex;gap:3px}#jr .jh .sub .dm i{width:7px;height:7px;border-radius:2px;background:var(--faint)}#jr .jh .sub .dm i.on{background:var(--ink)}
+#jr .links{display:flex;flex-wrap:wrap;gap:6px}
+#jr .links a{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:7px 12px}
+#jr .links a:hover{border-color:#555}
+#jr .links a.pri{background:var(--ink);color:#000;border-color:var(--ink)}
+#jr button.x{position:absolute;top:16px;right:16px;width:40px;height:40px;padding:0;font-size:14px}
+
+/* body */
+#jr .jb{overflow:auto;padding:16px 22px 40px;display:flex;flex-direction:column;gap:12px}
+#jr .card{background:var(--tile);border:1px solid var(--line);border-radius:24px;padding:16px;display:flex;flex-direction:column;gap:12px}
+#jr .card>header{display:flex;justify-content:space-between;align-items:center;gap:8px}
+
+/* status segmented control */
+#jr .stat3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:var(--tile2);border-radius:999px;padding:4px}
+#jr .stat3 button{border:0;background:none;display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;color:var(--dim)}
+#jr .stat3 button:hover{color:var(--ink);background:#1f1f1f}
+#jr .stat3 button.on{background:var(--ink);color:#000}
+#jr .stat3 button.on.solved{background:var(--red);color:#fff}
+#jr .g{width:14px;height:14px;border-radius:50%;border:1.5px solid currentColor;flex:none;display:inline-block}
+#jr .g.a{background:conic-gradient(currentColor 0 50%,transparent 0)}
+#jr .g.s{background:currentColor}
+
+/* confidence */
+#jr .conf{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+#jr .conf button{display:flex;flex-direction:column;align-items:center;gap:8px;border-radius:18px;min-height:64px;padding:10px 6px;background:var(--tile2);color:var(--dim)}
+#jr .conf button span{display:flex;gap:4px}
+#jr .conf button span i{width:8px;height:8px;border-radius:50%;background:var(--faint)}
+#jr .conf button span i.on{background:currentColor}
+#jr .conf button.on{border-color:var(--ink);color:var(--ink);background:#1a1a1a}
+#jr .conf button.on.low{border-color:var(--red);color:var(--red)}
+
+/* visa / revision */
+#jr .visa{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+#jr .visa .num{font-size:40px}
+#jr .visa .num.red{color:var(--red)}
+#jr .rate{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+#jr .rate button{min-height:44px}
+#jr .rate button.got:hover{border-color:var(--ink)}
+#jr .rate button.forgot:hover{border-color:var(--red);color:var(--red)}
+#jr .hist{display:flex;gap:5px;align-items:center}
+#jr .hist i{width:9px;height:9px;border-radius:50%;background:var(--ink)}
+#jr .hist i.shaky{background:#8b8b8b}#jr .hist i.forgot{background:var(--red)}
+
+/* stamp */
+#jr .jstamp{display:flex;align-items:center;gap:12px;border:1px dashed #333;border-radius:18px;padding:12px 14px;font-size:13px;color:var(--dim)}
+#jr .jstamp b{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);font-weight:400}
+#jr .jstamp .seal{width:34px;height:34px;border-radius:50%;border:1.5px dashed #444;flex:none;display:grid;place-items:center;font-family:var(--dot);font-weight:700}
+#jr .jstamp.ok{border-style:solid;border-color:var(--ink);color:var(--ink)}
+#jr .jstamp.ok .seal{border-style:solid;border-color:var(--ink);background:var(--ink);color:#000}
+#jr .adv{border:1px solid var(--red);background:rgba(215,25,33,.1);border-radius:18px;padding:12px 14px;font-size:14px}
+#jr .adv b{display:block;font-family:var(--mono);font-weight:400;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--red);margin-bottom:4px}
+
+/* fields */
+#jr .fld{display:flex;flex-direction:column;gap:8px}
+#jr .fld>span{display:flex;justify-content:space-between;align-items:center}
+#jr .fld em{font-style:normal;font-size:12px;color:#6d6d6d}
+#jr .fld input,#jr .fld textarea{width:100%;background:var(--tile2);border:1px solid var(--line);border-radius:16px;padding:12px 14px;font:15px/1.5 Manrope,system-ui,sans-serif;color:var(--ink);resize:vertical}
+#jr .fld textarea{min-height:96px}
+#jr .fld input:focus,#jr .fld textarea:focus{border-color:#555;outline:none}
+#jr .fld.key input{border-color:#3a3a3a}
+#jr .fld.key.need input{border-color:var(--red)}
+#jr .drop{border:1px dashed #333;border-radius:18px;padding:14px;font-size:13px;color:var(--dim);text-align:center}
+#jr .drop.hot{border-color:var(--ink);color:var(--ink)}
+#jr .drop label{color:var(--ink);text-decoration:underline;cursor:pointer}
+#jr .thumbs figure{border-radius:12px;border-color:var(--line)}
+#jr .thumbs button{min-height:0;padding:0 7px;font-size:11px;background:#000c;border:0;border-radius:999px}
+#jr .saved{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+@media(max-width:900px){#jr{width:100%;border-radius:0}}
+#jr .jh>.jl{padding-right:48px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
