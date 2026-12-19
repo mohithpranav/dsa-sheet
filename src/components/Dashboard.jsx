@@ -184,7 +184,7 @@ function Tracker({D,t,open,onJournal,init={}}){
   const [q,setQ]=useState('');
   const [topic,setTopic]=useState(init.topic||'');
   const [sort,setSort]=useState(init.sort||'route');
-  const [closed,setClosed]=useState(()=>new Set());
+  const [st,setSt]=useState({}); // explicit open/closed per pattern; unset = default
   const searchRef=useRef();
 
   useEffect(()=>{
@@ -203,8 +203,13 @@ function Tracker({D,t,open,onJournal,init={}}){
   // Group by pattern in route order (only when not re-sorted).
   const groups=[];
   if(sort==='route'){const at={};sorted.forEach(p=>{const k=p.topic||'Misc';if(!(k in at)){at[k]=groups.length;groups.push({k,items:[]})}groups[at[k]].items.push(p)})}
-  const toggleGroup=k=>setClosed(s=>{const n=new Set(s);n.has(k)?n.delete(k):n.add(k);return n});
-  const allClosed=groups.length>0&&groups.every(g=>closed.has(g.k));
+  // Collapsed by default; open on their own while searching/filtering so matches are visible.
+  const narrowed=!!(qq||topic||chip!=='all');
+  useEffect(()=>setSt({}),[narrowed]);
+  const isOpen=k=>k in st?st[k]:narrowed;
+  const toggleGroup=k=>setSt(s=>({...s,[k]:!isOpen(k)}));
+  const allClosed=groups.length>0&&groups.every(g=>!isOpen(g.k));
+  const setAll=open=>setSt(Object.fromEntries(groups.map(g=>[g.k,open])));
 
   const toggleSolved=(p,e)=>{
     if(e.shiftKey&&!solved(p)){p.status=p.status==='Attempted'?'Not Started':'Attempted';t.save(p);return}
@@ -250,13 +255,13 @@ function Tracker({D,t,open,onJournal,init={}}){
           <div className="nd-chips">
             {CHIPS.map(([k,l,red])=><button key={k} className={(chip===k?'on':'')+(red?' red':'')} aria-pressed={chip===k} onClick={()=>setChip(k)}>{l}<b>{base.filter(chipTest[k]).length}</b></button>)}
           </div>
-          {sort==='route'&&groups.length>1&&<button onClick={()=>setClosed(allClosed?new Set():new Set(groups.map(g=>g.k)))}>{allClosed?'Expand all':'Collapse all'}</button>}
+          {sort==='route'&&groups.length>1&&<button onClick={()=>setAll(allClosed)}>{allClosed?'Expand all':'Collapse all'}</button>}
         </div>
       </div>
       {!sorted.length&&<div className="nd-none">No problems match. Try another filter.</div>}
       {sort==='route'
         ?groups.map(g=>{
-          const full=all.filter(p=>(p.topic||'Misc')===g.k),done=full.filter(solved).length,isClosed=closed.has(g.k);
+          const full=all.filter(p=>(p.topic||'Misc')===g.k),done=full.filter(solved).length,isClosed=!isOpen(g.k);
           return(
             <div className="nd-group" key={g.k}>
               <h4 onClick={()=>toggleGroup(g.k)} aria-expanded={!isClosed}>
